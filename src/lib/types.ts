@@ -164,11 +164,11 @@ export type CheatRule = {
   title: string;
   formula?: FormulaPart[];
   note?: string;
-  right?: { ja: string; en?: string }[];
+  right?: { ja: string; en?: string; romaji?: string }[];
   wrong?: { ja: string; why?: string }[];
 };
 
-export type CheatFix = { wrong: string; right: string; why: string };
+export type CheatFix = { wrong?: string; right: string; why: string; romaji?: string };
 
 export type LessonStep =
   | {

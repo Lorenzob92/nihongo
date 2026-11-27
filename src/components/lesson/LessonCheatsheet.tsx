@@ -41,7 +41,7 @@ function groupRows(table: string[][]): Group[] {
   return groups.filter((g) => g.rows.length > 0);
 }
 
-function RuleCard({ rule }: { rule: CheatRule }) {
+function RuleCard({ rule, romaji }: { rule: CheatRule; romaji: boolean }) {
   return (
     <article className="rounded-[16px] border border-line bg-surface p-5">
       <h3 className="text-lg font-semibold leading-snug text-ink-deep">
@@ -91,6 +91,9 @@ function RuleCard({ rule }: { rule: CheatRule }) {
                     {r.ja}
                   </JapaneseText>
                   {r.en ? <p className="text-sm text-ink/70">{r.en}</p> : null}
+                  {r.romaji && romaji ? (
+                    <p className="mt-0.5 text-xs italic leading-relaxed text-muted">{r.romaji}</p>
+                  ) : null}
                 </div>
               </div>
             </li>
@@ -119,19 +122,24 @@ function RuleCard({ rule }: { rule: CheatRule }) {
   );
 }
 
-function FixRow({ fix }: { fix: CheatFix }) {
+function FixRow({ fix, romaji }: { fix: CheatFix; romaji: boolean }) {
   return (
     <li className="px-5 py-4">
-      <p className="flex items-baseline gap-2 text-warn/90">
-        <span aria-hidden className="text-sm font-bold">✗</span>
-        <JapaneseText className="leading-[2]">{fix.wrong}</JapaneseText>
-      </p>
+      {fix.wrong ? (
+        <p className="flex items-baseline gap-2 text-warn/90">
+          <span aria-hidden className="text-sm font-bold">✗</span>
+          <JapaneseText className="leading-[2]">{fix.wrong}</JapaneseText>
+        </p>
+      ) : null}
       <p className="flex items-baseline gap-2 text-recommend">
         <span aria-hidden className="text-sm font-bold">✓</span>
         <JapaneseText size="xl" className="font-semibold leading-[2]">
           {fix.right}
         </JapaneseText>
       </p>
+      {fix.romaji && romaji ? (
+        <p className="text-xs italic leading-relaxed text-muted">{fix.romaji}</p>
+      ) : null}
       <p className="mt-1 text-sm leading-relaxed text-ink/70">{withRuby(fix.why)}</p>
     </li>
   );
@@ -193,7 +201,7 @@ export function LessonCheatsheet(props: Props) {
       {props.rules ? (
         <div className="space-y-4">
           {props.rules.map((rule, i) => (
-            <RuleCard key={i} rule={rule} />
+            <RuleCard key={i} rule={rule} romaji={romaji} />
           ))}
         </div>
       ) : (
@@ -233,7 +241,7 @@ export function LessonCheatsheet(props: Props) {
           </h3>
           <ul className="divide-y divide-[color:var(--line)]">
             {props.fixes.map((fix, i) => (
-              <FixRow key={i} fix={fix} />
+              <FixRow key={i} fix={fix} romaji={romaji} />
             ))}
           </ul>
         </div>
