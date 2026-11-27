@@ -435,6 +435,20 @@ export const CURRICULUM: CurriculumLesson[] = [
     created: "2026-11-20",
   },
 
+  {
+    slug: "kinou-nikki",
+    title: "Homework: yesterday's diary, corrected (朝の, 前日の夜, そのあと)",
+    titleJa: "昨日の日記",
+    section: "B",
+    order: 26,
+    jlptLevel: "N4",
+    prereqs: ["ka-embedded-questions"],
+    estimatedMin: 20,
+    blurb: "The 27 November homework: sensei's corrections to your spoken diary, which she will test out loud. Your ten lines English-first, a drill built from your own slips (朝の for 午前, 疲れていました, reason + から, 前日の夜, だけど, 取引先, 出席する, のあとで and そのあと, てみたい), Aidham's eight lines with the thesis and manga words, a read-back pass and one cheatsheet.",
+    status: "built",
+    created: "2026-11-27",
+  },
+
   // ----- Section C: Adjectives (5) -----
   {
     slug: "i-adjectives",
@@ -1181,6 +1195,7 @@ export const BUILT_ORDER: string[] = [
   "big-review-2",
   "te-form-negatives",
   "ka-embedded-questions",
+  "kinou-nikki",
 ];
 
 const BUILT_RANK: Record<string, number> = Object.fromEntries(
